@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard</title>
+</head>
+<body>
+  <h1>Dashboard</h1>
+
+  <h2>Products</h2>
+  <ul id="productList"></ul> <!-- ✅ matches app.js -->
+
+  <h2>Add Product</h2>
+  <form id="addProductForm">
+    <input type="text" name="name" placeholder="Product Name" required />
+    <input type="number" name="price" placeholder="Price" required />
+    <input type="text" name="description" placeholder="Description" />
+    <button type="submit">Add Product</button>
+  </form>
+
+  <p id="status"></p>
+
+  <script src="app.js"></script>
+</body>
+</html>

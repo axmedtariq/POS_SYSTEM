@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>POS Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Firebase Compat SDK -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <!-- Status Message -->
+  <div id="status-message" class="hidden"></div>
+
+  <!-- Login Page -->
+  <div id="login-page" class="login-page">
+    <div class="login-box">
+      <h1>Welcome</h1>
+      <p>Sign in to access the POS dashboard.</p>
+      <button id="login-btn">Sign In</button>
+    </div>
+  </div>
+
+  <!-- Dashboard Page -->
+  <div id="dashboard-page" class="hidden dashboard-page">
+    <div class="header">
+      <h1>POS Dashboard</h1>
+      <div>
+        <button id="reports-btn">View Reports</button>
+        <button id="logout-btn">Logout</button>
+      </div>
+    </div>
+
+    <!-- Add/Edit Product -->
+    <div class="card">
+      <h2>Add/Edit Product</h2>
+      <input type="text" id="product-name" placeholder="Product Name">
+      <input type="number" id="product-price" placeholder="Price" step="0.01">
+      <input type="number" id="product-stock" placeholder="Stock">
+      <button id="add-product">Add Product</button>
+    </div>
+
+    <!-- Product Inventory -->
+    <div class="card">
+      <h2>Product Inventory</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Price</th>
+            <th>Stock</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="product-table"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Reports Page -->
+  <div id="reports-page" class="hidden dashboard-page">
+    <div class="header">
+      <h1>Reports</h1>
+      <div>
+        <button id="print-btn">Print</button>
+        <button id="back-to-dashboard-btn">Back to Dashboard</button>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Product Summary Report</h2>
+      <div id="reports-content">
+        <p>This section will show product sales data and stock reports.</p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
